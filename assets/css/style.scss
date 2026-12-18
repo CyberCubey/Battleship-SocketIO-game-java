@@ -1,0 +1,338 @@
+body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  color: #dceaf0;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(19, 110, 128, 0.28), transparent 34rem),
+    linear-gradient(145deg, #091722, #0d2230 55%, #102b38);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+#pageHeader {
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem 0 1rem;
+  border-bottom: 1px solid #244554;
+}
+
+#pageHeader h1 {
+  margin-bottom: 0.1rem;
+  color: #f0f7f8;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  letter-spacing: 0.015em;
+  text-shadow: 0 2px 18px rgba(49, 194, 198, 0.2);
+}
+
+#pageHeader p {
+  margin-bottom: 0;
+  color: #8ca9b5;
+}
+
+#connectionState {
+  font-size: 0.95rem;
+}
+
+#gameTimer {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #315564;
+  border-radius: 7px;
+  background: #102a38;
+  color: #b9d1d9;
+  font-size: 0.9rem;
+}
+
+#gameTimer::before {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.45rem;
+  border: 1px solid #65bfc0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(101, 191, 192, 0.12);
+  content: "";
+  vertical-align: 0.05em;
+}
+
+#lobby,
+.play-area,
+.game-sidebar section {
+  border: 1px solid #244554;
+  border-top: 2px solid #247a82;
+  border-radius: 10px;
+  background: linear-gradient(150deg, rgba(19, 48, 62, 0.98), rgba(13, 35, 48, 0.98));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+#lobby,
+.play-area {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+#lobby h2,
+.play-area h2,
+.game-sidebar h2,
+.game-sidebar h3,
+.play-area h3 {
+  margin-top: 0;
+  color: #dff3f3;
+  letter-spacing: 0.015em;
+}
+
+#lobby h2,
+.game-sidebar h2 {
+  font-size: 1.3rem;
+  color: #73d5d0;
+}
+
+.play-area h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  color: #f4f8f6;
+}
+
+.play-area h3,
+.game-sidebar h3 {
+  font-size: 1.05rem;
+}
+
+#lobbyStatus,
+#gameStatus {
+  color: #a9c2ca;
+}
+
+#roomId {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid #2a6871;
+  border-radius: 5px;
+  background: #102f3a;
+  color: #8ee4dc;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+button:not(.board-cell),
+input {
+  font: inherit;
+}
+
+button:not(.board-cell) {
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #376275;
+  border-radius: 6px;
+  background: linear-gradient(#1b4355, #153548);
+  color: #e2f0f3;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+button:not(.board-cell):hover:not(:disabled) {
+  border-color: #55b9b5;
+  background: linear-gradient(#245767, #1a4354);
+  box-shadow: 0 0 0 2px rgba(85, 185, 181, 0.12);
+}
+
+button:not(.board-cell):focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(83, 207, 198, 0.42);
+  outline-offset: 2px;
+}
+
+button:not(.board-cell):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+#createGame,
+#joinForm button,
+#readyButton,
+#chatForm button {
+  border-color: #e49a42;
+  background: linear-gradient(#f6bd63, #e99e42);
+  color: #142735;
+  font-weight: 700;
+}
+
+#createGame:hover:not(:disabled),
+#joinForm button:hover:not(:disabled),
+#readyButton:hover:not(:disabled),
+#chatForm button:hover:not(:disabled) {
+  border-color: #ffd27b;
+  background: linear-gradient(#ffd27b, #f3ad50);
+}
+
+input {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #315564;
+  border-radius: 6px;
+  background: #0a202c;
+  color: #e3f1f3;
+}
+
+input::placeholder {
+  color: #7895a0;
+}
+
+#roomCode {
+  width: min(10rem, 42vw);
+  text-transform: uppercase;
+}
+
+.fleet-controls,
+.comms {
+  padding: 1rem;
+}
+
+.fleet-item,
+.chat-message {
+  border: 1px solid #2a4c5a;
+  border-radius: 5px;
+  background: #102a38;
+}
+
+.fleet-item.is-selected {
+  border-color: #50b9b4;
+  background: #123b45;
+  color: #a0eee5;
+}
+
+#chatBox {
+  border-color: #244554;
+  border-radius: 6px;
+  background: #0a202c;
+}
+
+.chat-message {
+  padding: 0.5rem 0.65rem;
+  color: #c3d9df;
+}
+
+#appFallback {
+  max-width: 36rem;
+  margin: 12vh auto;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid #244554;
+  border-top: 2px solid #247a82;
+  border-radius: 10px;
+  background: #102a38;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+#appFallback h1 {
+  color: #f0f7f8;
+}
+
+#appFallback a {
+  color: #73d5d0;
+  font-weight: 600;
+}
+
+.site-footer {
+  display: flex;
+  width: min(100%, 1440px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  align-self: center;
+  margin-top: auto;
+  padding: 1.1rem 0 0.15rem;
+  border-top: 1px solid #244554;
+  color: #829eaa;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.footer-fleet,
+.footer-tide {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.submarine-mark {
+  width: 2.5rem;
+  height: 1.25rem;
+  overflow: visible;
+  fill: #65bfc0;
+  stroke: #65bfc0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.submarine-mark path:nth-child(n + 2) {
+  fill: none;
+}
+
+.footer-divider {
+  padding: 0 0.3rem;
+  color: #3e7480;
+}
+
+.tide-signal {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #e6ad58;
+  box-shadow: 0 0 10px rgba(230, 173, 88, 0.48);
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 1rem;
+  }
+
+  #pageHeader {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  #gameTimer {
+    margin-top: 0.5rem;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    font-size: 1.05rem;
+  }
+
+  main,
+  .site-footer {
+    max-width: 1180px;
+  }
+}
+
+@media (min-width: 1440px) {
+  main,
+  .site-footer {
+    max-width: 1320px;
+  }
+}
+
+@media (min-width: 1680px) {
+  main,
+  .site-footer {
+    max-width: 1440px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(.board-cell) {
+    transition: none;
+  }
+}

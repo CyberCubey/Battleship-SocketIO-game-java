@@ -16,12 +16,23 @@
 }
 
 .board-cell {
+  box-sizing: border-box;
   width: 100%;
   aspect-ratio: 1;
+  min-height: 0;
   padding: 0;
   border: 1px solid #bbb;
+  border-radius: 0;
   background: #fff;
+  box-shadow: none;
   cursor: pointer;
+  appearance: none;
+}
+
+.board-cell:focus-visible {
+  outline: 2px solid #248f98;
+  outline-offset: 1px;
+  z-index: 1;
 }
 
 .board-cell.is-ship {
