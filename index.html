@@ -2,14 +2,91 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <title>name</title>
-  
-    <link rel="icon" type="image/x-icon" href="/assets/img/favicon.png">
+    <meta name="description" content="A simple multiplayer Battleship game">
+    <title>battleship-socket</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
     <link rel="stylesheet" href="/assets/css/site.css">
-    <script src="assets/js/site.js" defer></script>
+    <script src="/socket.io/socket.io.js"></script>
 </head>
-<body></body>
-</html></html>
+<body>
+    <main id="appFallback">
+        <h1>Game unavailable</h1>
+        <p>The game could not be loaded. Check your connection and try again.</p>
+        <a href="/">Reload the page</a>
+    </main>
+
+    <main id="appContent" hidden>
+        <header id="pageHeader">
+            <div>
+                <h1>battleship-socket</h1>
+                <p id="connectionState">Connecting</p>
+            </div>
+            <p id="gameTimer" aria-label="Game elapsed time">Time: 00:00</p>
+        </header>
+
+        <section id="lobby">
+            <h2>Lobby</h2>
+            <button id="createGame" type="button">Create a game</button>
+            <form id="joinForm">
+                <label for="roomCode">Room code</label>
+                <input id="roomCode" name="roomCode" maxlength="6" autocomplete="off" required>
+                <button type="submit">Join game</button>
+            </form>
+            <p id="lobbyStatus" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="game" class="hidden">
+            <div class="play-area">
+                <p>Room code: <strong id="roomId">------</strong></p>
+                <h2 id="gameTitle">Prepare your fleet</h2>
+                <button id="surrenderButton" class="hidden" type="button">Surrender</button>
+                <p id="gameStatus" role="status" aria-live="polite">Place your ships to get started.</p>
+
+                <section id="setupView">
+                    <h3>Your fleet</h3>
+                    <p>Select a ship, then click a square to place it.</p>
+                    <div class="setup-content">
+                        <div class="board-wrap">
+                            <div class="board" id="setupBoard" aria-label="Your fleet placement board"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="combatView" class="hidden">
+                    <div class="boards">
+                        <div>
+                            <h3>Your fleet</h3>
+                            <div class="board" id="ownBoard" aria-label="Your battle board"></div>
+                        </div>
+                        <div>
+                            <h3>Enemy (Opponent) fleet</h3>
+                            <div class="board" id="enemyBoard" aria-label="Enemy target board"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="game-sidebar">
+                <section class="fleet-controls" id="fleetControls">
+                    <h3>Ships</h3>
+                    <div class="fleet-list" id="fleetList"></div>
+                    <button id="rotateButton" type="button">Orientation: Horizontal</button>
+                    <button id="randomizeButton" type="button">Randomize fleet</button>
+                    <button id="readyButton" type="button" disabled>Deploy/Ready fleet</button>
+                </section>
+                <section class="comms">
+                    <h2>Chat</h2>
+                    <div id="chatBox" aria-live="polite"></div>
+                    <form id="chatForm">
+                        <input id="chatMessage" name="message" maxlength="240" autocomplete="off" required>
+                        <button type="submit">Send</button>
+                    </form>
+                </section>
+            </aside>
+        </section>
+    </main>
+    <script src="/frontend/src/fallback.js"></script>
+    <script type="module" src="/frontend/src/main.js"></script>
+</body>
+</html>

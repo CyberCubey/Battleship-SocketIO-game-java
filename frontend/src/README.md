@@ -1,0 +1,1 @@
+The browser entry point is `main.js`. It loads the Socket.IO connection and game interface from `assets/js`.

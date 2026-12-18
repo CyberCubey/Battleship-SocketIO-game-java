@@ -1,0 +1,26 @@
+{
+  "name": "battleship-socket",
+  "version": "1.0.0",
+  "description": "Real-time multiplayer Battleship game using Socket.IO",
+  "license": "ISC",
+  "private": true,
+  "type": "module",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "build:css": "sass assets/css/site.scss assets/css/site.css --no-source-map"
+  },
+  "dependencies": {
+    "battleships-engine": "^0.2.8",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "sass": "^2.1.0"
+  }
+}

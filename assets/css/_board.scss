@@ -1,0 +1,63 @@
+.board {
+  display: grid;
+  grid-template-columns: 1.5rem repeat(10, minmax(1.35rem, 3rem));
+  gap: 2px;
+  max-width: 100%;
+  background: transparent;
+}
+
+.axis-label,
+.axis-corner {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  background: transparent;
+  font-size: 0.75rem;
+}
+
+.board-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #bbb;
+  background: #fff;
+  cursor: pointer;
+}
+
+.board-cell.is-ship {
+  background: #999;
+}
+
+.board-cell.is-preview {
+  background: rgba(30, 120, 190, 0.4);
+}
+
+.board-cell.is-preview-invalid {
+  background: rgba(200, 45, 45, 0.4);
+}
+
+.board-cell.is-hit {
+  background: #e88;
+}
+
+.board-cell.is-miss {
+  background: #d3d3d3;
+}
+
+.board-cell.is-hit::after {
+  color: #b00020;
+  font-weight: bold;
+  content: "x";
+}
+
+.board-cell.is-miss::after {
+  color: #666;
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1;
+  content: "/";
+}
+
+.fleet-item.is-selected {
+  font-weight: bold;
+}

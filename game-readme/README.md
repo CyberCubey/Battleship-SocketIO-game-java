@@ -36,7 +36,15 @@ The engine strictly implements the classic strategic guessing parameters:
 * **Fleet Attrition**: When every coordinate node belonging to an individual ship receives a hit, the player loses.
 * **Endgame Trigger**: The moment a player loses all 5 active ships (all 17 nodes destroyed), the server terminates the state machine loop and declares the opposing active socket connection the winner.
 
-### 4. Edge Cases (Surrender & Disconnection)
+### 4. Socket.IO Game Events
+* `createGame` starts a room. The server replies with `gameCreated`, including a `roomId` and private `playerToken`.
+* `joinGame` takes `{ "roomId": "ABC123" }`. The server replies with `gameJoined` and that player's private token.
+* `rejoinGame` takes `{ "roomId": "ABC123", "playerToken": "..." }` to reclaim a seat during the 30-second disconnect grace period.
+* `ready` takes a `fleet` array. Each ship has a `type`, starting `coords` (`x` and `y` from 1 to 10), and `direction` (`hor` or `vert`). The types are `aircraft_carrier`, `battleship`, `cruiser`, `submarine`, and `destroyer`.
+* `attack` takes `{ "target": "F5" }`. The server sends `attackResult` to both players without exposing the opponent's fleet.
+* `surrender` ends an active game. Invalid actions are reported with `gameError`; completed games are reported with `gameOver`.
+
+### 5. Edge Cases (Surrender & Disconnection)
 * **Surrender / Concede**: A player can explicitly emit a `surrender` event. The server immediately halts the game loops, penalizes the conceding socket, and awards the victory to the remaining/opposing player.
 * **Network Disconnection**: If a player's connection drops (`disconnect` event), the server starts a short grace-period timeout (e.g., 30 seconds) to allow reconnection.
 * **Forfeit Trigger**: If the grace period (of e.g., 30 seconds) expires without a successful reconnect, the disconnected player automatically forfeits the match, and the online remaining player wins.
